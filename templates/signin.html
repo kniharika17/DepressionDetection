@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In — NeuroLume</title>
+    <link rel="stylesheet" href="../static/css/styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      href="../static/favicon_io/favicon.ico"
+      type="image/x-icon"
+    />
+  </head>
+  <body class="academic-theme auth-wrapper">
+    <div class="auth-container">
+      <div class="auth-header">
+        <a href="/" class="ac-brand justify-center">
+          <i class="fas fa-network-wired"></i> NeuroLume
+        </a>
+        <p>Access the research workspace.</p>
+      </div>
+
+      <div class="ws-card">
+        <div class="ws-card-body">
+          <form class="ac-form" action="/signin" method="POST">
+            {% if message %}
+              <div class="ac-alert error" style="margin-bottom: 1rem; padding: 0.75rem;">
+                <i class="fas fa-exclamation-triangle"></i> {{ message }}
+              </div>
+            {% endif %}
+
+            <div class="form-group">
+              <label for="username">Investigator ID (Username)</label>
+              <input type="text" id="username" name="user" required />
+            </div>
+            
+            <div class="form-group">
+              <label for="password">Security Token (Password)</label>
+              <input type="password" id="password" name="password" required />
+            </div>
+
+            <button type="submit" class="ac-btn ac-btn-primary full-width" style="margin-top: 1rem;">
+              <i class="fas fa-lock-open"></i> Authenticate
+            </button>
+            
+            <div class="auth-links">
+              <a href="/logon" class="ac-nav-link">Request access formulation (Sign Up)</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

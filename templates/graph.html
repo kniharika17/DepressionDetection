@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NeuroLume | Evidential Metrics</title>
+    <link rel="stylesheet" href="../static/css/styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      href="../static/favicon_io/favicon.ico"
+      type="image/x-icon"
+    />
+    <style>
+      .ev-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 1.5rem;
+        margin-top: 2rem;
+      }
+      .ev-card {
+        background: var(--ac-bg-panel);
+        border: 1px solid var(--ac-border);
+        border-radius: 8px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .ev-img {
+        width: 100%;
+        height: auto;
+        border-bottom: 1px solid var(--ac-border);
+        cursor: pointer;
+        transition: opacity 0.2s;
+      }
+      .ev-img:hover {
+        opacity: 0.8;
+      }
+      .ev-cap {
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+      .ev-cap strong {
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: var(--ac-text-primary);
+      }
+      .ev-cap span {
+        font-size: 0.8rem;
+        color: var(--ac-text-secondary);
+        font-family: var(--font-mono);
+      }
+      /* Modal styles */
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 9999;
+        padding-top: 60px;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.85);
+        backdrop-filter: blur(5px);
+      }
+      .modal-content {
+        margin: auto;
+        display: block;
+        max-width: 90%;
+        max-height: 80vh;
+        object-fit: contain;
+        border-radius: 8px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+      }
+      #caption {
+        margin: auto;
+        display: block;
+        width: 80%;
+        text-align: center;
+        color: #fff;
+        padding: 15px 0;
+        font-family: var(--font-mono);
+      }
+      .close {
+        position: absolute;
+        top: 20px;
+        right: 40px;
+        color: #f1f1f1;
+        font-size: 40px;
+        font-weight: bold;
+        transition: 0.3s;
+        cursor: pointer;
+      }
+      .close:hover,
+      .close:focus {
+        color: #bbb;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body class="academic-theme workspace-layout">
+    <div class="ws-wrapper">
+      <!-- Sidebar -->
+      <aside class="ws-sidebar">
+        <div class="ws-brand">
+          <i class="fas fa-network-wired"></i> NeuroLume
+        </div>
+        <div class="ws-nav-group">
+          <div class="ws-nav-title">WORKSPACE</div>
+          <a href="/home" class="ws-nav-item"><i class="fas fa-flask"></i> Analysis Protocol</a>
+          <a href="/graph" class="ws-nav-item active"><i class="fas fa-chart-line"></i> Evidential Metrics</a>
+          <a href="../static/Notebook.html" class="ws-nav-item"><i class="fas fa-book"></i> Training Notebook</a>
+        </div>
+        <div class="ws-nav-group bottom">
+          <a href="/" class="ws-nav-item"><i class="fas fa-sign-out-alt"></i> Terminate Session</a>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="ws-content">
+        <header class="ws-header">
+          <div>
+            <h1>Evidential Metrics Library</h1>
+            <p class="ws-subtitle">Review static training curves, evaluation confusion matrices, and ROC artifacts.</p>
+          </div>
+        </header>
+
+        <section>
+          <div class="ev-grid">
+            <figure class="ev-card">
+              <img src="../static/images/confusion_matrices_calibrated.png" alt="Confusion Matrices (Calibrated Inference)" class="ev-img" onclick="openFullscreen(this)" />
+              <figcaption class="ev-cap">
+                <strong>Confusion Matrices (Calibrated)</strong>
+                <span>Primary Training & Generalization Splits</span>
+              </figcaption>
+            </figure>
+            <figure class="ev-card">
+              <img src="../static/images/roc_pr_auc_curves.png" alt="ROC and PR-AUC Analysis Curves" class="ev-img" onclick="openFullscreen(this)" />
+              <figcaption class="ev-cap">
+                <strong>ROC and PR-AUC Analysis</strong>
+                <span>Performance Density Curve</span>
+              </figcaption>
+            </figure>
+            <figure class="ev-card">
+              <img src="../static/images/generalization_chart.png" alt="Cross-Dataset Generalization Mapping" class="ev-img" onclick="openFullscreen(this)" />
+              <figcaption class="ev-cap">
+                <strong>Cross-Dataset Pipeline</strong>
+                <span>Generalization Evaluation Model</span>
+              </figcaption>
+            </figure>
+            <figure class="ev-card">
+              <img src="../static/images/ablation_study.png" alt="Ablation Feature Analysis" class="ev-img" onclick="openFullscreen(this)" />
+              <figcaption class="ev-cap">
+                <strong>Ablation Feature Analysis</strong>
+                <span>Component Drop-Out Efficacy</span>
+              </figcaption>
+            </figure>
+            <figure class="ev-card">
+              <img src="../static/images/statistical_validation_ci.png" alt="Statistical Confidence Validations" class="ev-img" onclick="openFullscreen(this)" />
+              <figcaption class="ev-cap">
+                <strong>Statistical Confidence (CI)</strong>
+                <span>Bootstrap Evaluation Metrics</span>
+              </figcaption>
+            </figure>
+            <figure class="ev-card">
+              <img src="../static/images/final_dual_threshold_comparison.png" alt="Optimization Threshold Strategy" class="ev-img" onclick="openFullscreen(this)" />
+              <figcaption class="ev-cap">
+                <strong>Hyper-parameter Thresholds</strong>
+                <span>Optimized Cutoffs Comparison</span>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- The Modal -->
+        <div id="imageModal" class="modal" onclick="closeFullscreen()">
+          <span class="close" onclick="closeFullscreen()">&times;</span>
+          <img class="modal-content" id="modalImg">
+          <div id="caption"></div>
+        </div>
+
+      </main>
+    </div>
+
+    <script src="../static/js/script.js"></script>
+    <script>
+      function openFullscreen(imgElement) {
+        var modal = document.getElementById("imageModal");
+        var modalImg = document.getElementById("modalImg");
+        var captionText = document.getElementById("caption");
+        
+        modal.style.display = "block";
+        modalImg.src = imgElement.src;
+        captionText.innerHTML = imgElement.alt;
+      }
+
+      function closeFullscreen() {
+        var modal = document.getElementById("imageModal");
+        modal.style.display = "none";
+      }
+    </script>
+
+  </body>
+</html>

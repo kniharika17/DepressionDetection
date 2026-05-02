@@ -1,0 +1,18 @@
+{
+  "random_state": 42,
+  "train_pct": 70,
+  "val_pct": 10,
+  "test_pct": 20,
+  "stratified": true,
+  "stratify_column": "label",
+  "source_file": "Mental-Health-Twitter-Cleaned.csv",
+  "duplicates_removed": 512,
+  "total_rows_after_dedup": 19488,
+  "train_rows": 13641,
+  "val_rows": 1949,
+  "test_rows": 3898,
+  "generated_at": "2026-04-22T20:57:00.729370",
+  "text_overlap_train_val": 0,
+  "text_overlap_train_test": 0,
+  "text_overlap_val_test": 0
+}

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuroLume | Mental Health Research Framework</title>
+  <link rel="stylesheet" href="../static/css/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="icon" href="../static/favicon_io/favicon.ico" type="image/x-icon" />
+</head>
+
+<body class="academic-theme page-landing">
+  <header class="ac-header">
+    <div class="ac-container header-inner">
+      <a href="/" class="ac-brand">
+        <i class="fas fa-network-wired"></i> NeuroLume
+      </a>
+      <nav class="ac-nav">
+        <a href="#architecture" class="ac-nav-link">Methodology</a>
+        <a href="/logon" class="ac-btn ac-btn-outline">Access Workspace</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="ac-main">
+    <section class="ac-hero">
+      <div class="ac-container ac-grid-2">
+        <div class="hero-content">
+          <div class="ac-badge">2026 Research Release • Academic Build</div>
+          <h1 class="ac-title">Interpretable Deep Learning for Linguistic Screening.</h1>
+          <p class="ac-description">
+            NeuroLume is an academic research application designed to benchmark deep classification models on short-text
+            social data. It emphasizes <strong>explainability</strong> over black-box predictions, allowing researchers
+            to inspect token-level weights and preprocessing pipelines.
+          </p>
+          <div class="hero-actions">
+            <a href="/logon" class="ac-btn ac-btn-primary">Initialize Session</a>
+            <a href="#architecture" class="ac-btn ac-btn-secondary">View Architecture</a>
+            <a href="../static/docs/NeuroLume_Conference.pdf" class="ac-btn ac-btn-outline" target="_blank"><i
+                class="fas fa-file-pdf"></i> Read Paper</a>
+          </div>
+        </div>
+        <div class="hero-graphic">
+          <div class="mockup-window">
+            <div class="mockup-header">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+              <span class="mockup-title">eval_output.log</span>
+            </div>
+            <div class="mockup-body">
+              <div class="typing-line" style="animation-delay: 0.5s;">
+                <code>[SYS] Loading Deep Fusion Ensemble...</code>
+              </div>
+              <div class="typing-line" style="animation-delay: 1.5s;">
+                <code>[INF] Phase 1 (b4), Phase 2 (b5) online.</code>
+              </div>
+              <div class="typing-line" style="animation-delay: 2.2s;">
+                <code>[INF] Evaluating sample sequence #4092...</code>
+              </div>
+              <div class="typing-line" style="animation-delay: 3.8s;">
+                <code><span style="color:var(--ac-cyan)">> Optimized Fusion:</span> [b4 + b5] / 2 (T=0.550)</code>
+              </div>
+              <div class="typing-line" style="animation-delay: 5.5s;">
+                <code><span style="color:var(--ac-blue)">> Model Inference:</span> class_1 (Depression)</code>
+              </div>
+              <div class="typing-line" style="animation-delay: 6.8s;">
+                <code>[XAI] Calculating LIME attribution map...</code>
+              </div>
+              <div class="typing-line" style="animation-delay: 8.2s;">
+                <code><span style="color:var(--ac-warning)">highlight_tokens: ['mental', 'health', 'breakdown']</span><span class="blinking-cursor">_</span></code>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="ac-features">
+      <div class="ac-container">
+        <div class="section-head">
+          <h2>System Architecture & Explainability</h2>
+          <p>Built strictly for research purposes, utilizing white-box evaluation principles to trace feature importance
+            iteratively.</p>
+        </div>
+
+        <div class="feature-grid">
+          <div class="feature-card">
+            <i class="fas fa-layer-group"></i>
+            <h3>Deep Fusion Ensemble</h3>
+            <p>Fuses powerful bidirectional LSTM contextual encodings from BERT with RoBERTa representations and Vader
+              Guardrails for a robust deep neural network baseline.</p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-magnifying-glass-chart"></i>
+            <h3>Dynamic LIME & SHAP Explainability</h3>
+            <p>Utilizes LIME and SHAP interpretability frameworks in tandem to trace gradients and highlight highly
+              decisive lexical tokens.</p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-microchip"></i>
+            <h3>Deep Averaging Core</h3>
+            <p>Balances b4 (BERT-BiLSTM) and b5 (MentalRoBERTa-Fusion) classifications statically to synthesize both
+              macro and temporal sequence patterns uniformly.</p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-shield-halved"></i>
+            <h3>Clinical Ethics</h3>
+            <p>Strictly sandbox environment. Predictions are explicitly marked as non-diagnostic experimental values.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ac-footer">
+    <div class="ac-container footer-inner">
+      <span>&copy; 2026 NeuroLume Lab</span>
+      <span>For Internal Academic Research Only</span>
+    </div>
+  </footer>
+</body>
+
+</html>

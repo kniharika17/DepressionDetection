@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NeuroLume | Research Workspace</title>
+    <link rel="stylesheet" href="../static/css/styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      href="../static/favicon_io/favicon.ico"
+      type="image/x-icon"
+    />
+  </head>
+  <body class="academic-theme workspace-layout">
+    <div class="ws-wrapper">
+      <!-- Sidebar -->
+      <aside class="ws-sidebar">
+        <div class="ws-brand">
+          <i class="fas fa-network-wired"></i> NeuroLume
+        </div>
+        <div class="ws-nav-group">
+          <div class="ws-nav-title">WORKSPACE</div>
+          <a href="/home" class="ws-nav-item active"><i class="fas fa-flask"></i> Analysis Protocol</a>
+          <a href="/graph" class="ws-nav-item"><i class="fas fa-chart-line"></i> Evidential Metrics</a>
+          <a href="../static/Notebook.html" class="ws-nav-item"><i class="fas fa-book"></i> Training Notebook</a>
+        </div>
+        <div class="ws-nav-group bottom">
+          <a href="/" class="ws-nav-item"><i class="fas fa-sign-out-alt"></i> Terminate Session</a>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="ws-content">
+        <header class="ws-header">
+          <div>
+            <h1>Inference & Explainability Board</h1>
+            <p class="ws-subtitle">Run text samples through the active Deep Fusion (BERT-BiLSTM, MentalRoBERTa) classifier.</p>
+          </div>
+          <div class="ws-status-badge">
+            <span class="pulse"></span> System Online
+          </div>
+        </header>
+
+        {% if predict_error %}
+        <div class="ac-alert error">
+          <i class="fas fa-exclamation-triangle"></i> {{ predict_error }}
+        </div>
+        {% endif %}
+
+        <div class="ws-grid">
+          <!-- Input Panel -->
+          <div class="ws-card">
+            <div class="ws-card-header">
+              <h3><i class="fas fa-terminal"></i> Data Input</h3>
+            </div>
+            <div class="ws-card-body">
+              <form method="POST" action="/predict" id="predictionForm" class="ac-form">
+                <label for="textInput">Raw Competence String</label>
+                <textarea
+                  name="user_input"
+                  id="textInput"
+                  rows="6"
+                  placeholder="Insert sequence string for evaluation..."
+                  required
+                >{{ user_text if user_text else '' }}</textarea>
+                <button type="submit" class="ac-btn ac-btn-primary full-width">
+                  <i class="fas fa-play"></i> Execute Inference
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Explainability Dashboard (Rendered dynamically via JS if prediction exists) -->
+          <div class="ws-card" id="explainabilityPanel">
+            <div class="ws-card-header">
+              <h3><i class="fas fa-microscope"></i> Explainability Report</h3>
+            </div>
+            <div class="ws-card-body">
+              {% if prediction %}
+                <div id="xai-container">
+                  <!-- JS will inject XAI report here -->
+                </div>
+              {% else %}
+                <div class="empty-state">
+                  <i class="fas fa-satellite-dish"></i>
+                  <p>Awaiting data sequence.</p>
+                  <span>Submit text to generate prediction & explanation.</span>
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Data injection for JS to parse without touching app.py -->
+    {% if prediction or cleaned_text or topic_id is not none %}
+    <div
+      style="display: none"
+      id="serverData"
+      data-prediction="{{ prediction if prediction else '' }}"
+      data-cleaned-text="{{ cleaned_text if cleaned_text else '' }}"
+      data-important-words="{{ important_words|join(',') if important_words else '' }}"
+      data-confidence="{{ confidence if confidence else '' }}"
+    ></div>
+    {% endif %}
+
+    <script src="../static/js/script.js"></script>
+  </body>
+</html>

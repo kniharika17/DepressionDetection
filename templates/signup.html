@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Account — NeuroLume</title>
+    <link rel="stylesheet" href="../static/css/styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      href="../static/favicon_io/favicon.ico"
+      type="image/x-icon"
+    />
+  </head>
+  <body class="academic-theme auth-wrapper">
+    <div class="auth-container">
+      <div class="auth-header">
+        <a href="/" class="ac-brand justify-center">
+          <i class="fas fa-network-wired"></i> NeuroLume
+        </a>
+        <p>Register for the text study protocol.</p>
+      </div>
+
+      <div class="ws-card">
+        <div class="ws-card-body">
+          <form class="ac-form" action="/signup" method="POST">
+            {% if message %}
+              <div class="ac-alert error" style="margin-bottom: 1rem; padding: 0.75rem;">
+                <i class="fas fa-exclamation-triangle"></i> {{ message }}
+              </div>
+            {% endif %}
+
+            <div class="form-group">
+              <label for="username">Username</label>
+              <input type="text" id="username" name="user" required />
+            </div>
+            
+            <div class="form-group">
+              <label for="fullname">Full Name</label>
+              <input type="text" id="fullname" name="name" required />
+            </div>
+            
+            <div class="form-group">
+              <label for="email">Institutional Email</label>
+              <input type="email" id="email" name="email" required />
+            </div>
+            
+            <div class="form-group">
+              <label for="number">Contact Number</label>
+              <input type="tel" id="number" name="mobile" required />
+            </div>
+
+            <div class="form-group">
+              <label for="password">Security Protocol (Password)</label>
+              <input type="password" id="password" name="password" required />
+            </div>
+
+            <button type="submit" class="ac-btn ac-btn-primary full-width" style="margin-top: 1rem;">
+              <i class="fas fa-user-plus"></i> Initialize Account
+            </button>
+            
+            <div class="auth-links">
+              <a href="/login" class="ac-nav-link">Already registered? Authenticate Instead</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
